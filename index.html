@@ -2,29 +2,154 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<title>Demo privada, Studio Codina</title>
-<meta name="description" content="Aquesta web és una proposta privada de Studio Codina.">
-<meta property="og:title" content="Demo privada de Studio Codina">
-<meta property="og:description" content="S'obre només amb l'enllaç complet.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/the-barber-soul/porta.css">
-<script src="/the-barber-soul/porta.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a0f14">
+<title>The Barber Soul, barberia a Girona</title>
+<meta name="description" content="Barberia al carrer Saragossa, 28, de Girona. Degradats nets, barbes ben definides i un tracte proper. Reserva a Booksy.">
+<link rel="canonical" href="https://bycodina2006-sudo.github.io/the-barber-soul/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Barber Soul, barberia a Girona">
+<meta property="og:description" content="Degradats nets i barbes ben definides. Carrer Saragossa, 28.">
+<meta property="og:url" content="https://bycodina2006-sudo.github.io/the-barber-soul/">
+<meta property="og:image" content="https://bycodina2006-sudo.github.io/the-barber-soul/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a0f14'/%3E%3Cpath d='M20 46h24M24 40V18h16v22' fill='none' stroke='%23c9a45c' stroke-width='5'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"The Barber Soul","url":"https://bycodina2006-sudo.github.io/the-barber-soul/","image":"https://bycodina2006-sudo.github.io/the-barber-soul/img/og.jpg","telephone":"+34611061092","priceRange":"10-25 €","address":{"@type":"PostalAddress","streetAddress":"Carrer Saragossa, 28","postalCode":"17003","addressLocality":"Girona","addressCountry":"ES"},"sameAs":["https://www.instagram.com/thebarbersoul_girona/","https://booksy.com/es-es/167870_the-barber-soul_barberia_50121_girona"]}
+</script>
+<link rel="preload" href="bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="b3d.js?v=11">
+<link rel="stylesheet" href="barber.css?v=14">
+<script type="module" src="barber.js?v=12"></script>
 </head>
 <body>
-<main>
-  <h1>Aquesta demo és privada.</h1>
-  <p>Obre-la amb l’enllaç complet que t’hem enviat, o escriu la clau. <span lang="es">Ábrela con el enlace completo o escribe la clave.</span></p>
-  <form>
-    <label for="clau">Clau</label>
-    <div><input id="clau" name="clau" autocomplete="off" autocapitalize="none" spellcheck="false" required><button>Obre</button></div>
-    <output aria-live="polite"></output>
-  </form>
-  <noscript>Cal activar JavaScript per obrir-la.</noscript>
-  <footer>© Studio Codina. No es pot copiar ni reutilitzar sense permís.</footer>
+<a class="skip" href="#contingut" data-es="Ir al contenido">Vés al contingut</a>
+<aside class="proposal"><span data-es="Propuesta de Studio Codina. No es la web oficial.">Proposta de Studio Codina. No és la web oficial.</span></aside>
+
+<header class="top">
+  <a class="brand" href="#contingut">The Barber Soul</a>
+  <nav aria-label="Seccions">
+    <a href="#maquina" data-es="La máquina">La màquina</a>
+    <a href="#carta" data-es="Carta">Carta</a>
+    <a href="#equip" data-es="Equipo">Equip</a>
+    <a href="#on" data-es="Dónde estamos">On som</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button type="button" data-lang="ca" aria-pressed="true">CA</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+</header>
+
+<main id="contingut">
+
+<section class="hero" aria-labelledby="t-hero">
+  <div class="giant" aria-hidden="true"><span class="r1">The Barber</span><span class="r2">Soul</span></div>
+  <img class="poster" id="poster" src="img/chair.webp?v=2" alt="" width="700" height="1308" fetchpriority="high">
+  <canvas id="chair" tabindex="0" aria-label="Cadira de barber en 3D. Arrossega-la per girar-la." data-es-label="Silla de barbero en 3D. Arrástrala para girarla."></canvas>
+  <div class="claim">
+    <h1 id="t-hero" data-es="Siéntate.">Asseu-te.</h1>
+    <p data-es="Barbería en Girona. Degradados limpios, barbas bien definidas y un trato cercano.">Barberia a Girona. Degradats nets, barbes ben definides i un tracte proper.</p>
+    <div class="cta">
+      <a class="btn" href="https://booksy.com/es-es/167870_the-barber-soul_barberia_50121_girona" target="_blank" rel="noopener"><span data-es="Reservar hora">Reserva hora</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#carta" data-es="Ver precios">Mira els preus</a>
+    </div>
+  </div>
+  <button class="fast" id="fast" type="button" aria-pressed="false"><span class="f-n" id="f-n"></span><span class="f-p"><b id="f-p"></b> <span id="f-t"></span></span><span class="f-a" id="f-a"></span></button>
+  <p class="rating"><b>5,0</b> <span data-es="486 reseñas en Booksy">486 ressenyes a Booksy</span></p>
+  <p class="hint" aria-hidden="true" data-es="Arrastra la silla">Arrossega la cadira</p>
+</section>
+
+<section class="machine" id="maquina" aria-labelledby="t-maq">
+  <div class="mstage">
+    <canvas id="clipper" tabindex="0" aria-label="Màquina de tallar en 3D. Arrossega-la per girar-la." data-es-label="Máquina de cortar en 3D. Arrástrala para girarla."></canvas>
+  </div>
+  <div class="mtext">
+    <h2 id="t-maq" data-es="El degradado, número a número.">El degradat, número a número.</h2>
+    <p class="lead" data-es="Un fade se hace combinando peines: de más corto abajo a más largo arriba. Elige uno y mira la máquina.">Un fade es fa combinant pintes: de més curta a baix a més llarga a dalt. Tria’n una i mira la màquina.</p>
+    <div class="guards" role="radiogroup" aria-label="Pinta" id="guards">
+      <button type="button" role="radio" aria-checked="true" data-mm="0"><b>0</b><span>0 mm</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mm="1"><b>1</b><span>3 mm</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mm="2"><b>2</b><span>6 mm</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mm="3"><b>3</b><span>9 mm</span></button>
+    </div>
+    <p class="gtext" id="gtext" aria-live="polite"></p>
+    <button class="btn ghost" type="button" id="open" aria-pressed="false"><span id="open-t" data-es="Ábrela por dentro">Obre-la per dins</span></button>
+  </div>
+</section>
+
+<section class="menu" id="carta" aria-labelledby="t-carta">
+  <div class="menu-head">
+    <h2 id="t-carta" data-es="La carta.">La carta.</h2>
+    <p data-es="Gira el anillo, toca un servicio y te sumamos precio y tiempo.">Gira l’anell, toca un servei i et sumem preu i temps.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Tipus de servei" id="tabs"></div>
+  <div class="ringwrap" id="ringwrap">
+    <ul class="ring" id="ring" aria-label="Serveis"></ul>
+  </div>
+  <div class="ringnav">
+    <button class="rnd" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="v-text" aria-live="polite"></p>
+    <button class="rnd" type="button" id="next" aria-label="Següent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="team" id="equip" aria-labelledby="t-equip">
+  <h2 id="t-equip" data-es="Cinco pares de manos.">Cinc parells de mans.</h2>
+  <div>
+    <ul class="names" id="names">
+      <li><button type="button">Felipe</button></li>
+      <li><button type="button">Hugo</button></li>
+      <li><button type="button">Carlos</button></li>
+      <li><button type="button">Sam</button></li>
+      <li><button type="button">Christian</button></li>
+    </ul>
+    <p class="small" id="who" data-es="Al reservar en Booksy puedes elegir con quién.">A Booksy pots triar amb qui.</p>
+  </div>
+  <div class="rate">
+    <p class="big"><b>5,0</b> <span data-es="de 5 en Booksy, con 486 reseñas">de 5 a Booksy, amb 486 ressenyes</span></p>
+    <ol class="bars" id="bars" aria-label="Ressenyes per estrelles">
+      <li data-n="475"><span>5</span><i></i><b>475</b></li>
+      <li data-n="6"><span>4</span><i></i><b>6</b></li>
+      <li data-n="3"><span>3</span><i></i><b>3</b></li>
+      <li data-n="0"><span>2</span><i></i><b>0</b></li>
+      <li data-n="2"><span>1</span><i></i><b>2</b></li>
+    </ol>
+    <a class="plain" href="https://booksy.com/es-es/167870_the-barber-soul_barberia_50121_girona" target="_blank" rel="noopener" data-es="Lee las reseñas">Llegeix les ressenyes</a>
+  </div>
+</section>
+
+<section class="where" id="on" aria-labelledby="t-on">
+  <div>
+    <h2 id="t-on">Saragossa, 28.</h2>
+    <dl class="hours">
+      <div><dt data-es="Lunes">Dilluns</dt><dd>16:00 - 20:00</dd></div>
+      <div><dt data-es="Martes y miércoles">Dimarts i dimecres</dt><dd>10:00 - 20:00</dd></div>
+    </dl>
+    <p data-es="El resto de días, mira las horas libres en Booksy.">La resta de dies, mira les hores lliures a Booksy.</p>
+  </div>
+  <address>
+    <p class="addr">Carrer Saragossa, 28<br>17003 Girona</p>
+    <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Carrer%20Saragossa%2028%2C%2017003%20Girona" target="_blank" rel="noopener"><span data-es="Cómo llegar">Com arribar-hi</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="btn ghost" href="tel:+34611061092">611 06 10 92</a>
+    <a class="plain" href="https://www.instagram.com/thebarbersoul_girona/" target="_blank" rel="noopener">Instagram @thebarbersoul_girona</a>
+  </address>
+</section>
+
 </main>
+
+<footer>
+  <p class="bye" data-es="Nos vemos en la silla.">Ens veiem a la cadira.</p>
+  <p class="legal"><a href="legal.html" data-es="Aviso legal, privacidad y cookies">Avís legal, privacitat i galetes</a>
+    <span data-es="Silla 3D: Fernando Quinn, Poly Haven (CC0)">Cadira 3D: Fernando Quinn, Poly Haven (CC0)</span>
+    <span data-es="Propuesta de web de Studio Codina">Proposta de web de Studio Codina</span></p>
+</footer>
+
+<div class="cita" id="cita" aria-live="polite">
+  <p><b id="c-sum"></b> <span id="c-list"></span></p>
+  <a class="btn" id="book" href="https://booksy.com/es-es/167870_the-barber-soul_barberia_50121_girona" target="_blank" rel="noopener"><span data-es="Reservar en Booksy">Reserva a Booksy</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+</div>
 </body>
 </html>
